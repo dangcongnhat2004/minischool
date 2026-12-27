@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7edce">
+  <meta name="description" content="Sân chơi meme Mini School: thi đấu cuối tuần, luyện tập và khám phá kho câu hỏi vui.">
+  <title>Mini School | Sân chơi meme</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Mini School trang chủ"><span class="brand-mark">MS</span><span>MINI<span class="brand-light">SCHOOL</span></span></a>
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <a class="nav-link active" href="#home" data-view="home">Sân chơi</a>
+      <a class="nav-link" href="#practice" data-view="practice">Luyện tập</a>
+      <a class="nav-link" href="#rankings" data-view="rankings">Bảng đấu</a>
+      <a class="nav-link" href="#library" data-view="library">Thư viện meme</a>
+      <a class="nav-link" href="#bank" data-view="bank">Ngân hàng câu hỏi</a>
+    </nav>
+    <button class="name-button" id="name-button" type="button"><span class="status-dot"></span><span id="player-name">Khách chơi</span><span aria-hidden="true">⌄</span></button>
+  </header>
+
+  <main>
+    <section class="view active" id="view-home">
+      <div class="hero-band">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> SÂN CHƠI MEME · MÙA 01</div>
+          <h1>Biết lore.<br><span>Chốt đáp án.</span></h1>
+          <p>Trắc nghiệm giải trí về những câu nói và meme quen thuộc của Mini School.</p>
+          <div class="hero-actions"><button class="button button-dark" id="hero-action">Bắt đầu luyện <span aria-hidden="true">↗</span></button><span class="disclaimer">Meme chế hư cấu, giải trí</span></div>
+        </div>
+        <div class="hero-art" aria-label="Minh họa bảng điểm Mini School">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="sun-disc"></div><div class="hero-sticker sticker-top">NHÊN!</div>
+          <div class="scoreboard"><div class="scoreboard-head"><span>MINI SCHOOL</span><span>WEEKLY</span></div><div class="scoreboard-score">20<span> / 20</span></div><div class="scoreboard-foot"><span>LORE CHECK</span><span class="star-row">✳ ✳ ✳</span></div></div>
+          <div class="hero-sticker sticker-bottom">TÍ RAU<br>TÍ BÚN</div><span class="spark spark-a">✳</span><span class="spark spark-b">✦</span>
+        </div>
+      </div>
+
+      <section class="contest-strip" aria-live="polite">
+        <div class="contest-status"><span class="live-dot" id="contest-dot"></span><div><div class="section-kicker" id="contest-phase">ĐANG TẢI TRẠNG THÁI</div><h2 id="contest-title">Cuộc đua tuần này</h2></div></div>
+        <div class="countdown-wrap"><span id="countdown-label">MỞ CONTEST SAU</span><div class="countdown" id="countdown">--:--:--:--</div></div>
+        <div class="contest-details"><span><b>20</b> câu hỏi</span><span><b>03</b> lượt tối đa</span><span>Thứ Bảy – Chủ nhật</span></div>
+        <button class="button button-coral" id="contest-action">Đang tải...</button>
+      </section>
+
+      <div class="home-grid">
+        <section class="content-section leaderboard-preview">
+          <div class="section-heading"><div><div class="section-kicker">TUẦN NÀY · <span id="current-week">—</span></div><h2>Bảng xếp hạng</h2></div><a class="text-link" href="#rankings">Xem bảng đầy đủ <span>↗</span></a></div>
+          <div id="home-leaderboard" class="leaderboard-list"><div class="empty-state">Chưa có lượt thi được ghi nhận tuần này.</div></div>
+        </section>
+        <aside class="practice-callout"><div class="section-kicker">THỨ HAI – THỨ SÁU</div><h2>Lore vững,<br>vào trận tự tin.</h2><p>Luyện với bộ câu hỏi lọc theo chủ đề hoặc độ khó. Điểm luyện không tính vào bảng đấu.</p><button class="button button-dark" data-go="practice">Mở phòng luyện <span>↗</span></button><div class="callout-mark">✳</div></aside>
+      </div>
+    </section>
+
+    <section class="view page-view" id="view-practice">
+      <div class="page-heading"><div><div class="section-kicker">PHÒNG TỰ LUYỆN</div><h1>Luyện cho vui,<br><span>nhớ lore thật lâu.</span></h1></div><div class="heading-note">Không giới hạn lượt<br>Điểm không lên bảng đấu</div></div>
+      <div class="practice-layout"><form class="filter-panel" id="practice-form"><label class="field-label">Số câu</label><div class="segmented" role="group" aria-label="Số câu luyện tập"><label><input type="radio" name="count" value="10" checked><span>10</span></label><label><input type="radio" name="count" value="20"><span>20</span></label><label><input type="radio" name="count" value="30"><span>30</span></label></div>
+        <label class="field-label" for="practice-topic">Chủ đề</label><select id="practice-topic"><option value="">Tất cả chủ đề</option></select>
+        <label class="field-label" for="practice-difficulty">Độ khó</label><select id="practice-difficulty"><option value="">Mọi cấp độ</option><option value="1">Dễ</option><option value="2">Trung bình</option><option value="3">Khó</option></select>
+        <button class="button button-dark full-button" type="submit">Vào luyện tập <span>↗</span></button><p class="fine-print">Mỗi câu có đáp án và giải thích ngay sau khi trả lời.</p></form>
+        <div class="quiz-panel" id="practice-stage"><div class="quiz-placeholder"><div class="placeholder-icon">?</div><div class="section-kicker">SẴN SÀNG CHƯA?</div><h2>Một vòng lore<br>nhẹ nhàng nhé.</h2><p>Chọn bộ câu hỏi bên trái để bắt đầu.</p></div></div></div>
+      <section class="history-section"><div class="section-heading"><div><div class="section-kicker">GẦN ĐÂY</div><h2>Lịch sử luyện tập</h2></div></div><div id="practice-history" class="history-list"><div class="empty-state">Các lượt luyện của bạn sẽ hiện ở đây.</div></div></section>
+    </section>
+
+    <section class="view page-view" id="view-rankings">
+      <div class="page-heading"><div><div class="section-kicker">ĐẤU TRƯỜNG CUỐI TUẦN</div><h1>Bảng đấu<br><span>qua từng tuần.</span></h1></div><label class="week-picker">Tuần thi<select id="week-select"></select></label></div>
+      <div class="ranking-summary"><div><span class="section-kicker">WEEKLY CONTEST</span><strong id="ranking-week">—</strong></div><div><span class="section-kicker">CÂU HỎI</span><strong>20 câu cố định</strong></div><div><span class="section-kicker">CÁCH XẾP HẠNG</span><strong>Điểm cao nhất / người</strong></div></div>
+      <div id="full-leaderboard" class="full-leaderboard"><div class="empty-state">Đang tải bảng đấu...</div></div>
+    </section>
+
+    <section class="view page-view" id="view-library">
+      <div class="page-heading"><div><div class="section-kicker">BẢN ĐỒ LORE MINI SCHOOL</div><h1>Những mẩu meme<br><span>ai cũng biết.</span></h1></div><p class="heading-note">Meme chế hư cấu,<br>giải trí.</p></div>
+      <div class="meme-grid">
+        <article class="meme-tile tile-red"><span class="tile-number">01 / BỮA CƠM</span><div class="meme-symbol bowl-symbol"><span>◡</span><i>✳</i></div><h2>Gà luộc<br>phải xé.</h2><p>Mâm cơm nhỏ,<br>hạnh phúc to.</p><span class="tile-tag">BẾP MINI SCHOOL</span></article>
+        <article class="meme-tile tile-green"><span class="tile-number">02 / CHÂN LÝ</span><div class="meme-symbol noodle-symbol">〰<br>〰<br>〰</div><h2>Tí rau.<br>Tí bún.</h2><p>Triết lý cân bằng<br>trong một chiếc tô.</p><span class="tile-tag">TÍ RAU TÍ BÚN</span></article>
+        <article class="meme-tile tile-yellow"><span class="tile-number">03 / MÃ SỐ</span><div class="meme-symbol number-symbol">226<br>789</div><h2>Sống bằng<br>tình cảm.</h2><p>Mật mã đã thành<br>câu cửa miệng.</p><span class="tile-tag">CON SỐ & MẬT MÃ</span></article>
+        <article class="meme-tile tile-blue"><span class="tile-number">04 / PHIÊU LƯU</span><div class="meme-symbol bridge-symbol">⌁<br>⌁<br>⌁</div><h2>Cầu<br>Nguyệt.</h2><p>Một địa danh,<br>vạn câu chuyện.</p><span class="tile-tag">LORE VUI</span></article>
+        <article class="meme-tile tile-pink"><span class="tile-number">05 / PHỤ KIỆN</span><div class="meme-symbol hat-symbol">◠</div><h2>Nón<br>50k.</h2><p>Giá trị không nằm<br>ở chiếc tag.</p><span class="tile-tag">GU MINI SCHOOL</span></article>
+        <article class="meme-tile tile-orange"><span class="tile-number">06 / NGÔN NGỮ</span><div class="meme-symbol quote-symbol">“ ”</div><h2>Nhên.<br>Quả déo.</h2><p>Từ điển lore<br>luôn có bất ngờ.</p><span class="tile-tag">MỘT CHÚT TIẾNG LÓNG</span></article>
+        <article class="meme-tile tile-lilac"><span class="tile-number">07 / ĐA VŨ TRỤ</span><div class="meme-symbol game-symbol">✳</div><h2>Trường Con<br>Tiên Quân.</h2><p>Đường tu luyện<br>hệ Mini.</p><span class="tile-tag">VŨ TRỤ CHẾ</span></article>
+        <article class="meme-tile tile-black"><span class="tile-number">08 / PHÁ ÁN</span><div class="meme-symbol detective-symbol">⌕</div><h2>Thám tử<br>Trường Con.</h2><p>SchoolMini nhận<br>vụ án mới.</p><span class="tile-tag">SCHOOLMINI</span></article>
+      </div>
+    </section>
+
+    <section class="view page-view" id="view-bank">
+      <div class="page-heading"><div><div class="section-kicker">467 CÂU · TỪ DỮ LIỆU MINI SCHOOL</div><h1>Ngân hàng<br><span>câu hỏi.</span></h1></div><span class="content-label">Meme chế hư cấu, giải trí</span></div>
+      <div class="bank-controls"><label class="search-field"><span aria-hidden="true">⌕</span><input id="bank-search" type="search" placeholder="Tìm câu hỏi, đáp án, chủ đề..." autocomplete="off"></label><select id="bank-topic"><option value="">Tất cả chủ đề</option></select><select id="bank-difficulty"><option value="">Mọi độ khó</option><option value="1">Dễ</option><option value="2">Trung bình</option><option value="3">Khó</option></select><span class="result-count" id="bank-count">467 câu</span></div>
+      <div class="question-list" id="question-list"><div class="empty-state">Đang tải câu hỏi...</div></div><div class="pagination" id="bank-pagination"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark">MS</span><span>MINI<span class="brand-light">SCHOOL</span></span></a><span>Meme chế hư cấu, giải trí · Nội dung vui vẻ, tích cực</span><span>MADE FOR THE LORE <b>✳</b></span></footer>
+
+  <dialog id="nickname-dialog" class="nickname-dialog"><form method="dialog" id="nickname-form"><div class="section-kicker">MỘT CÁI TÊN THẬT VUI</div><h2>Vào sân chơi<br>với biệt danh nhé.</h2><label for="nickname-input">Biệt danh</label><input id="nickname-input" maxlength="24" required placeholder="Ví dụ: Bún Có Tí Rau"><p>Không cần tài khoản. Biệt danh dùng để lưu thành tích trên thiết bị này.</p><button class="button button-dark full-button" value="save">Lưu biệt danh <span>↗</span></button></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
